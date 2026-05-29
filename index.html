@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>RED VPN - Защита и приватность</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Иконка и название -->
+        <div class="logo-section">
+            <div class="logo">🔒</div>
+            <h1 class="app-name">RED VPN</h1>
+            <p class="tagline">Твоя безопасность в надёжных руках</p>
+        </div>
+
+        <!-- Экран тарифа (показывается до покупки) -->
+        <div id="planScreen" class="plan-screen">
+            <div class="main-plan">
+                <div class="plan-badge">⭐ Лучший выбор</div>
+                <h2 class="plan-name">База</h2>
+                
+                <div class="price-display">
+                    <span class="price-value">99</span>
+                    <span class="price-period">руб/мес</span>
+                </div>
+                
+                <div class="plan-features">
+                    <div class="feature">
+                        <span class="feature-icon">🚀</span>
+                        <span>Высокая скорость</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌍</span>
+                        <span>1 страна</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📱</span>
+                        <span>До 5 устройств</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Без логов</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Неограниченный трафик</span>
+                    </div>
+                </div>
+                
+                <button id="buyNowBtn" class="btn-primary">
+                    <span class="btn-text">Купить подписку</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <!-- Преимущества -->
+            <div class="advantages">
+                <div class="advantage-item">
+                    <div class="advantage-icon">🛡️</div>
+                    <div class="advantage-text">Защита от слежки</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🌐</div>
+                    <div class="advantage-text">Обход блокировок</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">📡</div>
+                    <div class="advantage-text">Wi-Fi защита</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран формы оформления -->
+        <div id="formScreen" class="form-screen" style="display: none;">
+            <div class="form-card">
+                <div class="form-header">
+                    <button class="back-btn" id="backToPlanBtn">← Назад</button>
+                    <h2>Оформление подписки</h2>
+                </div>
+                
+                <div class="order-summary">
+                    <div class="summary-item">
+                        <span>Тариф:</span>
+                        <span class="summary-value">База</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Стоимость:</span>
+                        <span class="summary-value">99 ₽/мес</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Итого к оплате:</span>
+                        <span class="summary-price">99 ₽</span>
+                    </div>
+                </div>
+
+                <form id="orderForm">
+
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" placeholder="Как к вам обращаться">
+                    </div>
+
+                    <div class="payment-methods">
+                        <label class="payment-label">Способ оплаты *</label>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <span class="payment-icon">💳</span>
+                                <span>Карта</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="sbp">
+                                <span class="payment-icon">📱</span>
+                                <span>СБП</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="crypto">
+                                <span class="payment-icon">₿</span>
+                                <span>Криптовалюта</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary submit-btn">
+                        <span class="btn-text">Оплатить 99 ₽</span>
+                        <span class="btn-icon">💳</span>
+                    </button>
+                </form>
+
+                <p class="secure-info">🔒 Безопасная оплата. Данные шифруются.</p>
+            </div>
+        </div>
+
+        <!-- Экран управления подпиской (после покупки) -->
+        <div id="dashboardScreen" class="dashboard-screen" style="display: none;">
+            <div class="dashboard-header">
+                <div class="status-badge active">✅ Подписка активна</div>
+                <div class="user-greeting" id="userGreeting">Добро пожаловать!</div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📋 Информация о подписке</h3>
+                <div class="info-row">
+                    <span>Тариф:</span>
+                    <span class="info-value" id="dashboardPlan">База</span>
+                </div>
+                <div class="info-row">
+                    <span>Статус:</span>
+                    <span class="info-value active-status">Активен</span>
+                </div>
+                <div class="info-row">
+                    <span>Дата активации:</span>
+                    <span class="info-value" id="activationDate">-</span>
+                </div>
+                <div class="info-row">
+                    <span>Следующее списание:</span>
+                    <span class="info-value" id="nextBilling">-</span>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="instruction">
+                    <details>
+                        <summary>📖 Как подключиться?</summary>
+                        <div class="instruction-steps">
+                            <p>1. Скачайте приложение OpenVPN или любой совместимый клиент</p>
+                            <p>2. Нажмите "Добавить конфигурацию"</p>
+                            <p>3. Кликните на ссылку, отправленную ботом</p>
+                            <p>4. Сохраните и подключитесь</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Успешное уведомление -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">🎉</div>
+            <h2>Оплата прошла успешно!</h2>
+            <p>Ваша подписка активирована</p>
+            <p class="modal-detail">Сейчас вы будете перенаправлены в меню управления</p>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

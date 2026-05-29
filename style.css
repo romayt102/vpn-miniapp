@@ -1,0 +1,793 @@
+/* Сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* Контейнер */
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    animation: fadeIn 0.6s ease;
+}
+
+/* Логотип и название */
+.logo-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ff0000, #ff4444);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.app-name {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: #999;
+    font-size: 14px;
+}
+
+/* Основной тариф */
+.main-plan {
+    background: linear-gradient(135deg, #1f1f1f, #2a0505);
+    border-radius: 30px;
+    padding: 40px 30px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.main-plan::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.plan-badge {
+    background: linear-gradient(135deg, #ff0000, #ff4444);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.plan-name {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Цена */
+.price-display {
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.price-value {
+    font-size: 56px;
+    font-weight: bold;
+    color: #ff4444;
+    line-height: 1;
+}
+
+.price-period {
+    color: #999;
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+/* Особенности тарифа */
+.plan-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ddd;
+    font-size: 14px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.feature-icon {
+    font-size: 18px;
+}
+
+/* Кнопка покупки */
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #ff0000, #ff4444);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-text {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-icon {
+    color: white;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* Преимущества */
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.advantage-item {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.advantage-item:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.advantage-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.advantage-text {
+    color: #ddd;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ========== НОВЫЕ СТИЛИ ДЛЯ ФОРМЫ И ДАШБОРДА ========== */
+
+/* Экран формы */
+.plan-screen, .form-screen, .dashboard-screen {
+    animation: fadeIn 0.5s ease;
+}
+
+.form-card {
+    background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    color: white;
+    font-size: 22px;
+    margin: 0;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 0, 0, 0.3);
+}
+
+/* Сводка заказа */
+.order-summary {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.summary-value {
+    color: white;
+}
+
+.summary-price {
+    color: #ff4444;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Форма */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff0000;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.input-hint {
+    color: #888;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Способы оплаты */
+.payment-methods {
+    margin-bottom: 25px;
+}
+
+.payment-label {
+    display: block;
+    color: white;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.payment-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-option:hover {
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.payment-option input {
+    margin: 0;
+    width: auto;
+}
+
+.payment-icon {
+    font-size: 18px;
+}
+
+.payment-option span:last-child {
+    color: white;
+    font-size: 14px;
+}
+
+.submit-btn {
+    margin-top: 10px;
+}
+
+.secure-info {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* Экран управления */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.status-badge.active {
+    background: rgba(74, 222, 128, 0.2);
+    color: #4ade80;
+    border: 1px solid #4ade80;
+}
+
+.user-greeting {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.dashboard-card {
+    background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+.dashboard-card h3 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: #ddd;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-value {
+    color: white;
+    font-weight: 500;
+}
+
+.info-value.active-status {
+    color: #4ade80;
+}
+
+/* VPN данные */
+.vpn-credentials {
+    margin-bottom: 15px;
+}
+
+.cred-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.cred-row span {
+    color: #888;
+    font-size: 13px;
+    min-width: 50px;
+}
+
+.cred-row code {
+    flex: 1;
+    color: #ff4444;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.copy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+/* Инструкция */
+details {
+    cursor: pointer;
+}
+
+details summary {
+    color: #ff4444;
+    font-weight: 500;
+    padding: 8px 0;
+}
+
+.instruction-steps {
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.instruction-steps p {
+    color: #bbb;
+    font-size: 13px;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* Статистика */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff4444;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Кнопки действий */
+.dashboard-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.action-btn.secondary {
+    background: rgba(255, 0, 0, 0.2);
+    border: 1px solid #ff0000;
+    color: #ff0000;
+}
+
+.action-btn.secondary:hover {
+    background: #ff0000;
+    color: white;
+}
+
+.action-btn.outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.action-btn.outline:hover {
+    border-color: #ff0000;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+    padding: 40px 30px;
+    border-radius: 30px;
+    max-width: 350px;
+    width: 90%;
+    text-align: center;
+    animation: modalSlideIn 0.4s ease;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.modal-content h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #bbb;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.modal-detail {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.modal-close-btn {
+    background: linear-gradient(135deg, #ff0000, #ff4444);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+}
+
+.loading-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #ff0000;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 15px auto 0;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    
+    .main-plan {
+        padding: 30px 20px;
+    }
+    
+    .price-value {
+        font-size: 48px;
+    }
+    
+    .plan-features {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .advantages {
+        gap: 10px;
+    }
+    
+    .advantage-item {
+        padding: 12px;
+    }
+    
+    .advantage-icon {
+        font-size: 24px;
+    }
+    
+    .advantage-text {
+        font-size: 11px;
+    }
+    
+    .payment-options {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .stats-grid {
+        gap: 10px;
+    }
+    
+    .stat-value {
+        font-size: 20px;
+    }
+    
+    .dashboard-actions {
+        flex-direction: column;
+    }
+    
+    .cred-row {
+        flex-wrap: wrap;
+    }
+    
+    .cred-row code {
+        flex: 1 1 100%;
+        order: 2;
+    }
+    
+    .cred-row .copy-btn {
+        order: 3;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
